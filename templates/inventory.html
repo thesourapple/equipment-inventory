@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учёт оборудования</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header id="inventory">
+    <h1><span class="logo" aria-hidden="true"><i class="monitor"></i></span>Учёт оборудования</h1>
+  </header>
+  <main>
+    <section class="inventory">
+      <div class="toolbar">
+        <h2>Инвентарь <span class="count">{{ items|length }}</span></h2>
+        {% if items %}
+          <input type="search" id="search" aria-label="Поиск по инвентарю" placeholder="Номер, название, кабинет">
+        {% endif %}
+      </div>
+      {% if items %}
+        <div class="scroll">
+          <table aria-label="Инвентарь">
+            <thead>
+              <tr><th>Оборудование</th><th>Инв. номер</th><th>Кабинет</th><th>Состояние</th></tr>
+            </thead>
+            <tbody>
+              {% for item in items %}
+                <tr {% if item.id == item_id %}class="selected"{% endif %}>
+                  <td>
+                    <a href="{{ url_for('inventory', item_id=item.id) }}#card">{{ item.name }}</a>
+                    <small>{{ item.type_name }}</small>
+                  </td>
+                  <td>{{ item.inventory_number }}</td>
+                  <td>{{ item.room }}</td>
+                  <td><span class="status {{ item.status }}">{{ statuses[item.status] }}</span></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p id="no-results" role="status" hidden>По вашему запросу ничего не найдено.</p>
+        <script>
+          const rows = document.querySelectorAll("tbody tr");
+          document.getElementById("search").addEventListener("input", event => {
+            const query = event.target.value.trim().toLowerCase();
+            for (const row of rows) {
+              row.hidden = !row.textContent.toLowerCase().includes(query);
+            }
+            document.getElementById("no-results").hidden = document.querySelector("tbody tr:not([hidden])") !== null;
+          });
+        </script>
+      {% else %}
+        <div class="empty">
+          <div class="illustration" aria-hidden="true"><i class="monitor"></i></div>
+          <h3>В инвентаре пока пусто</h3>
+          <p>Заполните карточку, чтобы добавить первое устройство.</p>
+        </div>
+      {% endif %}
+    </section>
+
+    <section id="card">
+      <h2>{{ "Редактирование" if item_id is not none else "Новая карточка" }}</h2>
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <form method="post" action="{{ url_for('inventory', item_id=item_id) }}#card">
+        <input type="hidden" name="token" value="{{ session.token }}">
+        <label>Инвентарный номер
+          <input name="inventory_number" value="{{ data.inventory_number }}" placeholder="ПК-001" maxlength="32" required>
+        </label>
+        <label>Название
+          <input name="name" value="{{ data.name }}" placeholder="Например, Lenovo ThinkCentre" maxlength="100" required>
+        </label>
+        <label>Тип оборудования
+          <select name="type_id" required>
+            <option value="">Выберите тип</option>
+            {% for type in types %}
+              <option value="{{ type.id }}" {% if type.id|string == data.type_id|string %}selected{% endif %}>{{ type.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Кабинет
+          <input name="room" value="{{ data.room }}" list="rooms" placeholder="Например, 305" maxlength="20" required>
+          <datalist id="rooms">
+            {% for room in rooms %}<option value="{{ room.number }}"></option>{% endfor %}
+          </datalist>
+        </label>
+        <label>Состояние
+          <select name="status" required>
+            {% for key, title in statuses.items() %}
+              <option value="{{ key }}" {% if key == data.status %}selected{% endif %}>{{ title }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button type="submit">{{ "Сохранить изменения" if item_id is not none else "Добавить оборудование" }}</button>
+      </form>
+      {% if item_id is not none %}
+        <form class="actions" method="post" action="{{ url_for('delete', item_id=item_id) }}"
+              onsubmit="return confirm('Удалить карточку оборудования?')">
+          <input type="hidden" name="token" value="{{ session.token }}">
+          <a href="{{ url_for('inventory') }}">Отмена</a>
+          <button type="submit">Удалить</button>
+        </form>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

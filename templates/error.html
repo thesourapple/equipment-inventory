@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Учёт оборудования</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <section class="empty">
+    <h2>{{ message }}</h2>
+    <p><a href="{{ url_for('inventory') }}">Вернуться к инвентарю</a></p>
+  </section>
+</body>
+</html>

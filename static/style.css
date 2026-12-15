@@ -1,0 +1,116 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f4f6fa;
+  color: #18233c;
+  font: 15px/1.5 "Segoe UI", Arial, sans-serif;
+}
+header { background: #fff; border-bottom: 1px solid #e0e5ef; }
+h1, main { width: min(1180px, 94%); margin: auto; }
+h1, h2, h3 { letter-spacing: -.025em; line-height: 1.3; }
+h1 { display: flex; gap: 13px; align-items: center; padding: 19px 0; font-size: 22px; }
+h2 { margin: 0; font-size: 20px; }
+h3 { margin: 20px 0 6px; font-size: 18px; }
+p { margin: 0; color: #65718a; }
+a { color: #2359ba; font-weight: 600; text-underline-offset: 3px; }
+a:hover { color: #173a80; }
+.logo, .illustration { display: grid; place-items: center; }
+.logo { width: 38px; height: 38px; background: #285bce; border-radius: 11px; color: white; font-size: 16px; }
+.monitor {
+  display: block;
+  position: relative;
+  width: 1.4em;
+  height: 1em;
+  border: .125em solid;
+  border-radius: .2em;
+  margin-bottom: .25em;
+}
+.monitor::after {
+  content: "";
+  position: absolute;
+  left: 25%;
+  top: 100%;
+  width: 50%;
+  height: .3em;
+  background: linear-gradient(currentColor, currentColor) center / .13em 100% no-repeat;
+  border-bottom: .13em solid;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 24px;
+  align-items: start;
+  margin-block: 32px;
+}
+section {
+  background: white;
+  border: 1px solid #dfe5ef;
+  border-radius: 16px;
+  box-shadow: 0 3px 9px #15274f05;
+  overflow: hidden;
+}
+.toolbar, .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.toolbar { padding: 20px 24px; min-height: 78px; flex-wrap: wrap; }
+.toolbar input { max-width: 240px; height: 38px; }
+.count {
+  background: #eef2fa;
+  color: #526381;
+  padding: 3px 9px;
+  font-size: 14px;
+  border-radius: 20px;
+  vertical-align: 2px;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  min-height: 492px;
+  padding: 36px;
+  border-top: 1px solid #e9edf4;
+}
+.empty p { max-width: 300px; }
+.illustration { background: #eef4ff; color: #406bd0; font-size: 26px; width: 80px; height: 80px; border-radius: 24px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; text-align: left; }
+th, td { padding: 16px 12px; border-top: 1px solid #e9edf4; overflow-wrap: anywhere; }
+th { padding-block: 11px; white-space: nowrap; background: #f8f9fc; color: #596783; font-size: 13px; font-weight: 600; }
+th:first-child, td:first-child { padding-left: 24px; width: 39%; min-width: 155px; }
+td:last-child { padding-right: 24px; }
+tbody tr:hover, .selected { background: #f2f6ff; }
+small { display: block; color: #63728c; margin-top: 2px; font-size: 13px; }
+.status { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 10px; white-space: nowrap; border-radius: 16px; }
+.working { background: #e1f7ed; color: #126747; }
+.repair { background: #fff3d7; color: #915203; }
+.retired { background: #edf0f5; color: #515c71; }
+#no-results { text-align: center; padding: 36px; }
+#card { padding: 24px; scroll-margin: 16px; }
+label { display: block; margin-top: 17px; font-weight: 600; font-size: 14px; }
+input, select, button {
+  font: 400 15px "Segoe UI", Arial, sans-serif;
+  width: 100%;
+  height: 42px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid #cbd4e2;
+  color: inherit;
+  background: #fff;
+}
+label input, label select { display: block; margin-top: 6px; }
+input::placeholder { color: #707e95; }
+:focus-visible { outline: 3px solid #729afa; outline-offset: 2px; }
+button { border: 0; background: #285bce; color: white; margin-top: 24px; font-weight: 600; cursor: pointer; }
+button:hover { background: #1b49af; }
+.actions { margin-top: 14px; }
+.actions button { margin: 0; padding: 0; width: auto; background: transparent; }
+.error, .actions button { color: #b52c3c; }
+.error { background: #fff1f1; padding: 10px; margin-top: 14px; border-radius: 8px; }
+@media (max-width: 960px) {
+  main { grid-template-columns: 1fr; gap: 16px; margin-block: 16px; }
+  .empty { min-height: 205px; padding: 20px; }
+  .illustration { width: 55px; height: 55px; font-size: 20px; border-radius: 16px; }
+  .inventory { min-width: 0; }
+  .toolbar, #card { padding: 18px; }
+  .toolbar input { max-width: none; }
+  h1 { font-size: 20px; padding: 14px 0; }
+}
